@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#2E86C1">
+<title>科创繁星 · 编程词汇训练</title>
+<style>
+:root{
+  --blue:#1A5276;--blue2:#2E86C1;--teal:#1ABC9C;--gold:#FFD700;
+  --bg:#F0F4FF;--card:#fff;--text:#243447;--muted:#7A8A9E;--line:#E4EAF2;
+  --shadow:0 6px 22px rgba(26,82,118,.10);--radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px 96px}
+
+/* header */
+header{background:linear-gradient(135deg,#1A5276 0%,#2E86C1 55%,#1ABC9C 100%);color:#fff;padding:26px 20px 22px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hd{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:48px;height:48px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 4px 14px rgba(0,0,0,.15);flex:none}
+.hd h1{font-size:1.18rem;margin:0;font-weight:800;letter-spacing:.5px}
+.hd p{margin:2px 0 0;font-size:.78rem;opacity:.88}
+.stats{display:flex;gap:8px;margin-top:18px;position:relative;z-index:1}
+.stat{flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:9px 6px;text-align:center;backdrop-filter:blur(6px)}
+.stat b{display:block;font-size:1.15rem;line-height:1.2}
+.stat span{font-size:.68rem;opacity:.85}
+
+/* panel */
+.panel{display:none;animation:fade .22s ease}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section{margin-top:18px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-h h2{font-size:1rem;margin:0;color:var(--blue)}
+.sec-h small{color:var(--muted);font-size:.75rem}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+
+/* hero modes */
+.hero{background:linear-gradient(135deg,#fff 0%,#F7FBFF 100%);border:1px solid var(--line)}
+.hero-title{font-size:.95rem;font-weight:700;color:var(--blue);margin:0 0 4px}
+.hero-desc{font-size:.8rem;color:var(--muted);margin:0 0 14px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:14px 10px;text-align:left;transition:.18s;min-height:96px}
+.mode:active{transform:scale(.97)}
+.mode .ico{font-size:1.5rem;display:block;margin-bottom:6px}
+.mode b{display:block;font-size:.88rem;color:var(--blue)}
+.mode span{font-size:.7rem;color:var(--muted);line-height:1.4;display:block;margin-top:2px}
+.mode.p{background:linear-gradient(135deg,#EAF6FF,#E8FBF5);border-color:#BFE3F5}
+.mode.q{background:linear-gradient(135deg,#FFF7E6,#FFF1E0);border-color:#F6DCA8}
+.mode.w{background:linear-gradient(135deg,#FDEEF1,#FCE9F5);border-color:#F3CAD6}
+.mode.v{background:linear-gradient(135deg,#F1EEFF,#E9F0FF);border-color:#D8D0F7}
+
+/* progress */
+.goal{display:flex;align-items:center;gap:12px;margin-top:14px}
+.bar{flex:1;height:9px;background:#E8EEF6;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue2),var(--teal));border-radius:9px;transition:width .4s}
+.goal span{font-size:.75rem;color:var(--muted);white-space:nowrap}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:20px;padding:6px 12px;font-size:.74rem;transition:.15s}
+.chip.active{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.chip:active{transform:scale(.95)}
+
+/* train */
+.tcard{background:linear-gradient(160deg,#fff 0%,#F4F9FF 100%);border:2px solid #DCEAF7;border-radius:22px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;box-shadow:var(--shadow);cursor:pointer;user-select:none;transition:.2s}
+.tcard:active{transform:scale(.985)}
+.tcard .cat{font-size:.7rem;color:#fff;background:var(--blue2);border-radius:20px;padding:3px 11px;margin-bottom:14px}
+.tcard .word{font-size:2rem;font-weight:800;color:var(--blue);word-break:break-word;line-height:1.2}
+.tcard .ph{font-size:.88rem;color:var(--muted);margin-top:4px}
+.tcard .back{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);width:100%}
+.tcard .back .zh{font-size:1.15rem;font-weight:700;color:#B34A6B}
+.tcard .back .eg{font-size:.78rem;color:var(--muted);margin-top:8px;line-height:1.5}
+.tcard .hint{font-size:.72rem;color:#A6B4C6;margin-top:16px}
+.train-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.btn{border:none;border-radius:13px;padding:13px 8px;font-size:.86rem;font-weight:700;color:#fff;transition:.15s}
+.btn:active{transform:scale(.96)}
+.btn.no{background:linear-gradient(135deg,#F0738B,#D94F70)}
+.btn.mid{background:linear-gradient(135deg,#F5B942,#E89B1F)}
+.btn.yes{background:linear-gradient(135deg,#2ECC9F,#1ABC9C)}
+.btn.blue{background:linear-gradient(135deg,var(--blue2),var(--blue))}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--line)}
+.btn.wide{width:100%}
+.train-bar{display:flex;align-items:center;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:10px}
+
+/* quiz */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:12px}
+.qprompt{font-size:1.6rem;font-weight:800;color:var(--blue);text-align:center;margin:8px 0 20px;word-break:break-word}
+.qprompt small{display:block;font-size:.74rem;color:var(--muted);font-weight:400;margin-top:5px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:13px 14px;text-align:left;font-size:.9rem;color:var(--text);transition:.15s;display:flex;align-items:center;gap:9px}
+.opt .k{width:22px;height:22px;border-radius:7px;background:#EEF3F9;color:var(--muted);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.opt:active{transform:scale(.985)}
+.opt.right{background:#E8FAF3;border-color:#2ECC9F;color:#117A5C}
+.opt.right .k{background:#2ECC9F;color:#fff}
+.opt.wrong{background:#FDECEF;border-color:#F0738B;color:#B32D47}
+.opt.wrong .k{background:#F0738B;color:#fff}
+.opt.dim{opacity:.55}
+.feedback{margin-top:12px;border-radius:13px;padding:11px 13px;font-size:.8rem;display:none}
+.feedback.on{display:block}
+.feedback.ok{background:#E8FAF3;color:#117A5C}
+.feedback.err{background:#FDECEF;color:#B32D47}
+.feedback b{display:block;margin-bottom:2px}
+.result{text-align:center;padding:14px 8px}
+.result .score{font-size:3rem;font-weight:800;color:var(--teal);line-height:1.1}
+.result .lbl{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+.cfg{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cfg button{flex:1;min-width:88px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 6px;font-size:.8rem;color:var(--muted)}
+.cfg button.active{background:#EAF6FF;border-color:var(--blue2);color:var(--blue);font-weight:700}
+
+/* lists */
+.search{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:11px 14px;font-size:.88rem;background:#fff;outline:none}
+.search:focus{border-color:var(--blue2)}
+.witem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.witem:last-child{border-bottom:none}
+.witem .w{flex:1;min-width:0}
+.witem .w b{display:block;font-size:.9rem;color:var(--blue);word-break:break-word}
+.witem .w span{font-size:.75rem;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.witem .tag{font-size:.65rem;border-radius:20px;padding:3px 8px;background:#EEF3F9;color:var(--muted);white-space:nowrap}
+.witem .tag.known{background:#E8FAF3;color:#117A5C}
+.witem .tag.learn{background:#FFF4E0;color:#A9700B}
+.witem .tag.wrong{background:#FDECEF;color:#B32D47}
+.iconbtn{border:1px solid var(--line);background:#fff;border-radius:9px;width:32px;height:32px;font-size:.9rem;flex:none;display:flex;align-items:center;justify-content:center;color:var(--blue)}
+.iconbtn:active{transform:scale(.92)}
+.empty{text-align:center;color:var(--muted);font-size:.84rem;padding:38px 10px}
+.empty .e{font-size:2.2rem;display:block;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:rgba(26,52,76,.94);color:#fff;padding:10px 18px;border-radius:22px;font-size:.8rem;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap;max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;z-index:50;box-shadow:0 -3px 16px rgba(26,82,118,.06);backdrop-filter:blur(8px)}
+nav button{flex:1;border:none;background:none;padding:9px 2px 8px;color:var(--muted);font-size:.66rem;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.15s}
+nav button i{font-size:1.25rem;font-style:normal;line-height:1.2}
+nav button.active{color:var(--blue2);font-weight:700}
+nav button:active{transform:scale(.93)}
+footer{text-align:center;color:#A6B4C6;font-size:.68rem;padding:22px 0 8px}
+
+@media(min-width:600px){
+  .wrap{max-width:720px}
+  .modes{grid-template-columns:repeat(4,1fr)}
+  header{padding:30px 28px}
+  .hd h1{font-size:1.4rem}
+  .tcard{min-height:270px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo">🚀</div>
+    <div>
+      <h1>科创繁星 · 编程词汇训练</h1>
+      <p>每天 5 分钟，编程词汇记得牢</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="stKnown">0</b><span>已掌握</span></div>
+    <div class="stat"><b id="stLearn">0</b><span>待复习</span></div>
+    <div class="stat"><b id="stStreak">0</b><span>连续天数</span></div>
+    <div class="stat"><b id="stQuiz">0</b><span>测验次数</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- 首页 -->
+<section class="panel on" id="p-home">
+  <div class="card hero section">
+    <p class="hero-title">今天想怎么练？</p>
+    <p class="hero-desc">词汇卡片加深印象，闯关测验检验效果，错题本集中攻克薄弱项。</p>
+    <div class="modes">
+      <button class="mode p" onclick="go('train')"><span class="ico">🃏</span><b>词汇卡片</b><span>翻卡记忆 · 三档掌握度</span></button>
+      <button class="mode q" onclick="startQuiz()"><span class="ico">🎯</span><b>闯关测验</b><span>4 选 1 · 即时判分</span></button>
+      <button class="mode w" onclick="go('wrong')"><span class="ico">📕</span><b>错题本</b><span id="homeWrong">0 个待攻克</span></button>
+      <button class="mode v" onclick="go('vocab')"><span class="ico">📚</span><b>词汇表</b><span id="homeTotal">0 个词汇</span></button>
+    </div>
+    <div class="goal">
+      <div class="bar"><i id="goalBar"></i></div>
+      <span id="goalTxt">今日目标 0/10</span>
+    </div>
+  </div>
+
+  <div class="card section">
+    <div class="sec-h"><h2>🔥 今日推荐</h2><small>点击喇叭听发音</small></div>
+    <div id="dailyList"></div>
+  </div>
+
+  <div class="card section">
+    <div class="sec-h"><h2>🗂 词汇分类</h2><small>覆盖 Scratch / Python / 机器人</small></div>
+    <div class="chips" id="homeCats"></div>
+  </div>
+</section>
+
+<!-- 训练 -->
+<section class="panel" id="p-train">
+  <div class="section">
+    <div class="train-bar"><span id="trainProg">第 1 / 10 张</span><span>点卡片翻面 👆</span></div>
+    <div class="tcard" id="tcard" onclick="flipCard()">
+      <span class="cat" id="tcat">分类</span>
+      <div class="word" id="tword">word</div>
+      <div class="ph" id="tph"></div>
+      <div class="back" id="tback" style="display:none">
+        <div class="zh" id="tzh"></div>
+        <div class="eg" id="teg"></div>
+      </div>
+      <div class="hint" id="thint">点击卡片查看释义</div>
+    </div>
+    <div class="train-actions">
+      <button class="btn no" onclick="rate(-1)">不会</button>
+      <button class="btn mid" onclick="rate(0)">模糊</button>
+      <button class="btn yes" onclick="rate(1)">认识</button>
+    </div>
+    <button class="btn ghost wide" style="margin-top:10px" onclick="speak(currentWord?currentWord.word:'', 'en-US')">🔊 听发音</button>
+  </div>
+  <div class="card section" id="trainDone" style="display:none">
+    <div class="result">
+      <div class="score" id="doneScore">0</div>
+      <div class="lbl">本轮认识的词</div>
+      <button class="btn blue wide" onclick="newTrain()">再来一轮</button>
+      <button class="btn ghost wide" style="margin-top:9px" onclick="go('home')">返回首页</button>
+    </div>
+  </div>
+</section>
+
+<!-- 测验 -->
+<section class="panel" id="p-quiz">
+  <div class="card section" id="quizSetup">
+    <div class="sec-h"><h2>🎯 闯关测验</h2><small>答错的词自动进错题本</small></div>
+    <p style="font-size:.8rem;color:var(--muted);margin:0">题目数量</p>
+    <div class="cfg" id="cfgCount">
+      <button class="active" data-v="10">10 题</button><button data-v="20">20 题</button><button data-v="30">30 题</button>
+    </div>
+    <p style="font-size:.8rem;color:var(--muted);margin:0">出题方向</p>
+    <div class="cfg" id="cfgDir">
+      <button class="active" data-v="e2c">看英文选中文</button><button data-v="c2e">看中文选英文</button><button data-v="mix">混合</button>
+    </div>
+    <button class="btn blue wide" onclick="startQuiz()">开始测验</button>
+  </div>
+  <div class="card section" id="quizBox" style="display:none">
+    <div class="qhead"><span id="qNum">第 1 / 10 题</span><span id="qRight">答对 0</span></div>
+    <div class="bar" style="margin-bottom:8px"><i id="qBar"></i></div>
+    <div class="qprompt" id="qPrompt"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="feedback" id="qFb"></div>
+    <button class="btn blue wide" id="qNext" style="display:none;margin-top:12px" onclick="nextQuestion()">下一题 →</button>
+  </div>
+  <div class="card section" id="quizResult" style="display:none">
+    <div class="result">
+      <div class="score" id="qScore">0</div>
+      <div class="lbl" id="qScoreLbl">答对题数</div>
+      <p style="font-size:.8rem;color:var(--muted)" id="qTip"></p>
+      <button class="btn blue wide" onclick="startQuiz()">再测一次</button>
+      <button class="btn ghost wide" style="margin-top:9px" onclick="go('wrong')">看错题本</button>
+    </div>
+  </div>
+</section>
+
+<!-- 错题本 -->
+<section class="panel" id="p-wrong">
+  <div class="card section">
+    <div class="sec-h"><h2>📕 我的错题本</h2><small id="wrongCnt">0 个词</small></div>
+    <div id="wrongList"></div>
+    <button class="btn blue wide" id="wrongRetrain" style="margin-top:14px;display:none" onclick="trainWrong()">只练这些错题</button>
+  </div>
+</section>
+
+<!-- 词汇表 -->
+<section class="panel" id="p-vocab">
+  <div class="card section">
+    <div class="sec-h"><h2>📚 全部词汇</h2><small id="vocabCnt">0 个</small></div>
+    <input class="search" id="vocabSearch" placeholder="🔍 搜索单词或中文释义" oninput="renderVocab()">
+    <div class="chips" style="margin:12px 0 4px" id="vocabCats"></div>
+    <div id="vocabList"></div>
+  </div>
+</section>
+
+<footer>科创繁星学堂 · 编程词汇训练 · 数据保存在本机浏览器</footer>
+</div>
+
+<nav>
+  <button class="active" data-p="home" onclick="go('home')"><i>🏠</i>首页</button>
+  <button data-p="train" onclick="go('train')"><i>🃏</i>卡片</button>
+  <button data-p="quiz" onclick="go('quiz')"><i>🎯</i>测验</button>
+  <button data-p="wrong" onclick="go('wrong')"><i>📕</i>错题</button>
+  <button data-p="vocab" onclick="go('vocab')"><i>📚</i>词汇</button>
+</nav>
+<div id="toast"></div>
+
+<script>
+/* ========== 词库 ========== */
+const CATS = ["Scratch","Python","算法思维","机器人硬件","数学图形"];
+const RAW = [
+["sprite","角色","Scratch","/spraɪt/","舞台上的主人公，可以移动、说话、换造型。","🤖"],
+["stage","舞台","Scratch","/steɪdʒ/","角色表演的背景区域，坐标原点在中心。","🎬"],
+["costume","造型","Scratch","/ˈkɒstjuːm/","角色的外观，切换造型可以做出动画。","👕"],
+["backdrop","背景","Scratch","/ˈbækdrɒp/","舞台后面的图片，可以随场景切换。","🖼"],
+["block","积木块","Scratch","/blɒk/","一段可拖拽拼接的指令，像搭积木一样写程序。","🧱"],
+["script","脚本","Scratch","/ˈskrɪpt/","拼在一起的一组积木，告诉角色做什么。","📜"],
+["event","事件","Scratch","/ɪˈvent/","触发脚本的动作，比如点击绿旗或按下按键。","⚡"],
+["broadcast","广播","Scratch","/ˈbrɔːdkɑːst/","向所有角色发送消息，收到后各自执行脚本。","📢"],
+["forever","重复执行","Scratch","/fəˈrevə(r)/","无限循环，让动作一直做下去。","🔁"],
+["repeat","重复","Scratch","/rɪˈpiːt/","把里面的积木执行指定的次数。","🔂"],
+["wait","等待","Scratch","/weɪt/","暂停一段时间再继续执行。","⏳"],
+["if","如果","Scratch","/ɪf/","条件判断：条件成立才执行里面的积木。","❓"],
+["else","否则","Scratch","/els/","条件不成立时执行的另一段代码。","↩️"],
+["variable","变量","Scratch","/ˈveəriəbl/","用来存放会变化的数值或文字的盒子。","📦"],
+["list","列表","Scratch","/lɪst/","按顺序存放一串数据的容器。","📋"],
+["condition","条件","Scratch","/kənˈdɪʃn/","判断真假的一类积木，比如“碰到颜色？”","🔎"],
+["print","打印","Python","/prɪnt/","把内容输出到屏幕上，最常用的函数。","🖨"],
+["input","输入","Python","/ˈɪnpʊt/","接收用户从键盘输入的内容。","⌨️"],
+["int","整数","Python","/ɪnt/","把数据转换成整数类型。","🔢"],
+["str","字符串","Python","/str/","文本类型，用引号包起来的一串字符。","🔤"],
+["float","浮点数","Python","/fləʊt/","带小数点的数字类型。","💲"],
+["bool","布尔值","Python","/buːl/","只有 True 和 False 两种结果的类型。","✅"],
+["True","真","Python","/truː/","布尔值之一，表示条件成立。","✔️"],
+["False","假","Python","/fɔːls/","布尔值之一，表示条件不成立。","✖️"],
+["None","空值","Python","/nʌn/","表示“没有值”的特殊对象。","∅"],
+["elif","否则如果","Python","/ˈiːlɪf/","在 if 之后继续判断下一个条件。","🔀"],
+["for","循环","Python","/fɔː(r)/","按顺序遍历序列，重复执行代码。","🔁"],
+["while","当…时","Python","/waɪl/","条件为真时一直重复执行。","🔄"],
+["range","范围","Python","/reɪndʒ/","生成一串连续整数，常配合 for 使用。","📏"],
+["def","定义函数","Python","/def/","定义一段可重复调用的代码块。","🛠"],
+["return","返回","Python","/rɪˈtɜːn/","函数把结果交回给调用它的地方。","↩️"],
+["import","导入","Python","/ɪmˈpɔːt/","引入别人写好的模块来使用。","📥"],
+["class","类","Python","/klɑːs/","面向对象编程的模板，用来创建对象。","🏷"],
+["and","并且","Python","/ænd/","逻辑运算：两边都为真才是真。","🔗"],
+["or","或者","Python","/ɔː(r)/","逻辑运算：只要一边为真就是真。","🔀"],
+["not","非","Python","/nɒt/","逻辑运算：把真变假、假变真。","🚫"],
+["in","在…里面","Python","/ɪn/","判断元素是否属于某个序列。","📍"],
+["len","长度","Python","/len/","返回字符串或列表的元素个数。","📐"],
+["list","列表","Python","/lɪst/","有序、可修改的数据集合，用方括号表示。","📋"],
+["dict","字典","Python","/dɪkt/","用“键:值”成对保存数据的集合。","📖"],
+["tuple","元组","Python","/ˈtjuːpl/","有序但不可修改的数据集合，用圆括号表示。","🧷"],
+["append","追加","Python","/əˈpend/","在列表末尾添加一个新元素。","➕"],
+["sort","排序","Python","/sɔːt/","把列表里的元素按大小排列。","🔃"],
+["break","跳出","Python","/breɪk/","立刻结束当前循环。","🛑"],
+["continue","继续","Python","/kənˈtɪnjuː/","跳过本次循环剩下的代码，进入下一轮。","⏭"],
+["try","尝试","Python","/traɪ/","把可能出错的代码放进来检测。","🧪"],
+["except","捕获异常","Python","/ɪkˈsept/","出错时执行这里的代码，避免程序崩溃。","🛡"],
+["algorithm","算法","算法思维","/ˈælɡərɪðəm/","解决问题的一步步方法和规则。","🧠"],
+["loop","循环","算法思维","/luːp/","让同一段代码重复执行多次。","🔁"],
+["condition","条件判断","算法思维","/kənˈdɪʃn/","根据不同情况走不同分支的思维方式。","🔀"],
+["function","函数","算法思维","/ˈfʌŋkʃn/","把常用功能打包，起个名字反复使用。","📦"],
+["parameter","参数","算法思维","/pəˈræmɪtə/","调用函数时传进去的数据。","🎛"],
+["recursion","递归","算法思维","/rɪˈkɜːʃn/","函数调用自己来解决问题。","🌀"],
+["search","查找","算法思维","/sɜːtʃ/","在一堆数据里找到目标元素。","🔍"],
+["sorting","排序","算法思维","/ˈsɔːtɪŋ/","把数据按一定顺序重新排列。","🔃"],
+["binary","二进制","算法思维","/ˈbaɪnəri/","只用 0 和 1 表示数的进位制。","0️⃣"],
+["complexity","复杂度","算法思维","/kəmˈpleksəti/","衡量算法运行快慢和占用空间的指标。","📈"],
+["flowchart","流程图","算法思维","/ˈfləʊtʃɑːt/","用图形表示程序执行步骤的图。","🗺"],
+["debug","调试","算法思维","/ˌdiːˈbʌɡ/","找出并修正程序中的错误。","🐛"],
+["sensor","传感器","机器人硬件","/ˈsensə/","感知光线、温度、距离等外界信息的部件。","👀"],
+["motor","电机","机器人硬件","/ˈməʊtə/","把电能变成转动的装置，驱动小车轮子。","⚙️"],
+["servo","舵机","机器人硬件","/ˈsɜːvəʊ/","能精确转到指定角度的电机。","🦾"],
+["pin","引脚","机器人硬件","/pɪn/","开发板上用来接线的接口。","📌"],
+["GPIO","通用输入输出","机器人硬件","/ˌdʒiː piː əʊ ˈaɪ/","可以编程控制高低电平的引脚。","🔌"],
+["analog","模拟信号","机器人硬件","/ˈænəlɒɡ/","连续变化的信号，比如旋钮读数。","〰️"],
+["digital","数字信号","机器人硬件","/ˈdɪdʒɪtl/","只有高、低两种状态的信号。","🔢"],
+["PWM","脉宽调制","机器人硬件","/ˌpiː wɛm ˈmɒdjuleɪʃn/","用占空比控制亮度或电机速度的技术。","💡"],
+["baud","波特率","机器人硬件","/bɔːd/","串口通信数据传输速度的指标。","🚦"],
+["serial","串口","机器人硬件","/ˈsɪəriəl/","一次传一位数据的通信方式。","🔗"],
+["LED","发光二极管","机器人硬件","/ˌel iː ˈdiː/","通电会发光的小元件。","💡"],
+["buzzer","蜂鸣器","机器人硬件","/ˈbʌzə/","通电后发出声音的元件。","🔔"],
+["delay","延时","机器人硬件","/dɪˈleɪ/","让程序等待一小段时间再继续。","⏱"],
+["threshold","阈值","机器人硬件","/ˈθreʃhəʊld/","触发动作的分界数值。","🚧"],
+["feedback","反馈","机器人硬件","/ˈfiːdbæk/","根据结果再调整行动的闭环过程。","🔄"],
+["coordinate","坐标","数学图形","/kəʊˈɔːdɪnət/","用一对数字确定平面上的位置。","📍"],
+["angle","角","数学图形","/ˈæŋɡl/","两条射线夹出来的图形，常用度表示。","📐"],
+["radius","半径","数学图形","/ˈreɪdiəs/","圆心到圆周的距离。","⭕"],
+["polygon","多边形","数学图形","/ˈpɒlɪɡən/","由多条线段围成的封闭图形。","⬟"],
+["pixel","像素","数学图形","/ˈpɪksl/","屏幕上最小的显示单位。","🔲"],
+["random","随机","数学图形","/ˈrændəm/","每次结果不确定，用来做抽奖或游戏。","🎲"],
+["rotate","旋转","数学图形","/rəʊˈteɪt/","绕某个点转动一定角度。","🔄"],
+["scale","缩放","数学图形","/skeɪl/","按比例放大或缩小图形。","🔍"],
+["clockwise","顺时针","数学图形","/ˈklɒkwaɪz/","和钟表指针转动相同的方向。","🕐"],
+["counterclockwise","逆时针","数学图形","/ˌkaʊntəˈklɒkwaɪz/","和钟表指针相反的方向。","🕑"]
+];
+const WORDS = RAW.map((r,i)=>({id:i,word:r[0],zh:r[1],cat:r[2],ph:r[3],tip:r[4],ico:r[5]}));
+
+/* ========== 存储 ========== */
+const KEY="kcxf_code_words_v1";
+let S = load();
+function load(){
+  try{const o=JSON.parse(localStorage.getItem(KEY)||"{}");return Object.assign({mastery:{},wrong:{},daily:{},streak:0,lastDay:"",quiz:0,history:[]},o)}catch(e){return {mastery:{},wrong:{},daily:{},streak:0,lastDay:"",quiz:0,history:[]}}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function checkin(){
+  const t=today();
+  if(S.lastDay===t)return;
+  const y=new Date(Date.now()-86400000);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");
+  S.streak = S.lastDay===ys ? (S.streak||0)+1 : 1;
+  S.lastDay=t;S.daily=t;S.dailyCount=0;save();
+}
+checkin();
+
+/* ========== 通用 ========== */
+const $=id=>document.getElementById(id);
+let toastT;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),1600)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function speak(text,lang){if(!text||!("speechSynthesis" in window)){toast("当前浏览器不支持朗读");return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||"en-US";u.rate=.85;speechSynthesis.speak(u)}
+function levelOf(id){return S.mastery[id]||0}
+function setLevel(id,v){S.mastery[id]=v;save()}
+function addWrong(id){S.wrong[id]=(S.wrong[id]||0)+1;save()}
+
+/* ========== 导航 ========== */
+let page="home";
+function go(p){
+  page=p;
+  document.querySelectorAll(".panel").forEach(el=>el.classList.toggle("on",el.id==="p-"+p));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.p===p));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(p==="home")renderHome();
+  if(p==="wrong")renderWrong();
+  if(p==="vocab")renderVocab();
+  if(p==="quiz")showQuizSetup();
+  if(p==="train"&&!trainList.length)newTrain();
+}
+
+/* ========== 首页 ========== */
+function renderStats(){
+  let known=0,learn=0;
+  WORDS.forEach(w=>{const l=levelOf(w.id);if(l>=2)known++;else learn++});
+  $("stKnown").textContent=known;$("stLearn").textContent=learn;
+  $("stStreak").textContent=S.streak||0;$("stQuiz").textContent=S.quiz||0;
+  $("homeWrong").textContent=Object.keys(S.wrong).length+" 个待攻克";
+  $("homeTotal").textContent=WORDS.length+" 个词汇";
+  const n=Math.min(S.dailyCount||0,10);
+  $("goalBar").style.width=(n*10)+"%";$("goalTxt").textContent="今日目标 "+n+"/10";
+}
+function renderHome(){
+  renderStats();
+  const picks=shuffle(WORDS).slice(0,5);
+  $("dailyList").innerHTML=picks.map(w=>`<div class="witem"><span style="font-size:1.2rem">${w.ico}</span><div class="w"><b>${w.word}</b><span>${w.zh} · ${w.cat}</span></div><button class="iconbtn" onclick="speak('${w.word.replace(/'/g,"\\'")}','en-US')">🔊</button></div>`).join("");
+  $("homeCats").innerHTML=CATS.map(c=>`<button class="chip" onclick="filterCat('${c}')">${c}</button>`).join("");
+}
+function filterCat(c){go("vocab");setTimeout(()=>{vocabCat=c;renderVocab()},80)}
+
+/* ========== 训练 ========== */
+let trainList=[],trainIdx=0,flipped=false,knownCount=0;
+function newTrain(list){
+  trainList = list && list.length ? list.slice() : shuffle(WORDS).sort((a,b)=>levelOf(a.id)-levelOf(b.id)).slice(0,10);
+  trainList=shuffle(trainList);trainIdx=0;knownCount=0;
+  $("trainDone").style.display="none";
+  document.querySelector("#p-train .section").style.display="block";
+  showCard();
+}
+function showCard(){
+  if(trainIdx>=trainList.length){finishTrain();return}
+  currentWord=trainList[trainIdx];flipped=false;
+  $("trainProg").textContent="第 "+(trainIdx+1)+" / "+trainList.length+" 张";
+  $("tcat").textContent=currentWord.cat+" · "+currentWord.ico;
+  $("tword").textContent=currentWord.word;
+  $("tph").textContent=currentWord.ph||"";
+  $("tzh").textContent=currentWord.zh;
+  $("teg").textContent=currentWord.tip;
+  $("tback").style.display="none";
+  $("thint").textContent="点击卡片查看释义";
+}
+let currentWord=null;
+function flipCard(){
+  flipped=!flipped;
+  $("tback").style.display=flipped?"block":"none";
+  $("thint").textContent=flipped?"选择下方掌握程度":"点击卡片查看释义";
+  if(flipped)speak(currentWord.word,"en-US");
+}
+function rate(v){
+  if(!currentWord)return;
+  const l=levelOf(currentWord.id);
+  setLevel(currentWord.id,v>0?Math.min(3,l+1):v<0?-1:0);
+  if(v<0)addWrong(currentWord.id);
+  if(v>0)knownCount++;
+  S.dailyCount=(S.dailyCount||0)+1;save();
+  trainIdx++;showCard();
+}
+function finishTrain(){
+  document.querySelector("#p-train .section").style.display="none";
+  $("doneScore").textContent=knownCount;
+  $("trainDone").style.display="block";
+  renderStats();toast("本轮训练完成！");
+}
+function trainWrong(){const ids=Object.keys(S.wrong).map(Number);const list=WORDS.filter(w=>ids.includes(w.id));if(!list.length){toast("错题本是空的");return}go("train");newTrain(list)}
+
+/* ========== 测验 ========== */
+let qCount=10,qDir="e2c",qList=[],qIdx=0,qRight=0,qAnswered=false,qLocked=false;
+function showQuizSetup(){ $("quizSetup").style.display="block";$("quizBox").style.display="none";$("quizResult").style.display="none" }
+function startQuiz(){
+  if(page!=="quiz")go("quiz");
+  $("quizSetup").style.display="none";$("quizResult").style.display="none";$("quizBox").style.display="block";
+  qList=shuffle(WORDS).slice(0,qCount);qIdx=0;qRight=0;qLocked=false;
+  nextQuestion();
+}
+function makeQuestion(w){
+  const dir = qDir==="mix" ? (Math.random()<.5?"e2c":"c2e") : qDir;
+  const others=shuffle(WORDS.filter(x=>x.id!==w.id)).slice(0,3);
+  const opts=shuffle([w].concat(others));
+  return {w,dir,opts,ans:opts.findIndex(x=>x.id===w.id)};
+}
+let q=null;
+function nextQuestion(){
+  if(qIdx>=qList.length){finishQuiz();return}
+  q=makeQuestion(qList[qIdx]);qAnswered=false;
+  const num=qIdx+1;qIdx++;
+  $("qNum").textContent="第 "+num+" / "+qList.length+" 题";
+  $("qRight").textContent="答对 "+qRight;
+  $("qBar").style.width=((num-1)/qList.length*100)+"%";
+  if(q.dir==="e2c"){
+    $("qPrompt").innerHTML=q.w.word+"<small>"+(q.w.ph||"")+" · 点击选项选出中文意思</small>";
+  }else{
+    $("qPrompt").innerHTML=q.w.zh+"<small>选出对应的英文单词</small>";
+  }
+  $("qOpts").innerHTML=q.opts.map((o,i)=>`<button class="opt" data-i="${i}" onclick="answer(${i})"><span class="k">${"ABCD"[i]}</span><span>${q.dir==="e2c"?o.zh:o.word}</span></button>`).join("");
+  $("qFb").className="feedback";$("qFb").innerHTML="";$("qNext").style.display="none";
+}
+function answer(i){
+  if(qAnswered)return;qAnswered=true;
+  const ok=i===q.ans;
+  document.querySelectorAll("#qOpts .opt").forEach((b,idx)=>{
+    if(idx===q.ans)b.classList.add("right");
+    else if(idx===i)b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  if(ok){qRight++;}else{addWrong(q.w.id);const l=levelOf(q.w.id);setLevel(q.w.id,Math.min(0,l))}
+  const fb=$("qFb");
+  fb.className="feedback on "+(ok?"ok":"err");
+  fb.innerHTML="<b>"+(ok?"✅ 答对了":"❌ 答错了")+"</b>"+(ok?"":"正确答案："+q.w.word+" — "+q.w.zh)+"<br>"+q.w.tip;
+  $("qRight").textContent="答对 "+qRight;
+  $("qNext").style.display="block";
+  $("qNext").textContent = (qIdx===qList.length)?"查看结果 →":"下一题 →";
+  speak(q.w.word,"en-US");
+}
+function finishQuiz(){
+  S.quiz=(S.quiz||0)+1;S.history.unshift({date:today(),right:qRight,total:qList.length});S.history=S.history.slice(0,30);
+  S.dailyCount=(S.dailyCount||0)+qList.length;save();
+  $("quizBox").style.display="none";$("quizResult").style.display="block";
+  $("qScore").textContent=Math.round(qRight/qList.length*100)+"%";
+  $("qScoreLbl").textContent=qRight+" / "+qList.length+" 题答对";
+  $("qTip").textContent=qRight===qList.length?"满分！可以挑战更多词汇了。":"答错的词已加入错题本，去集中攻克吧。";
+  renderStats();
+}
+
+/* ========== 错题本 ========== */
+function renderWrong(){
+  const ids=Object.keys(S.wrong).map(Number);
+  const list=WORDS.filter(w=>ids.includes(w.id)).sort((a,b)=>S.wrong[b.id]-S.wrong[a.id]);
+  $("wrongCnt").textContent=list.length+" 个词";
+  $("wrongRetrain").style.display=list.length?"block":"none";
+  if(!list.length){$("wrongList").innerHTML='<div class="empty"><span class="e">🎉</span>错题本是空的，继续保持！</div>';return}
+  $("wrongList").innerHTML=list.map(w=>`<div class="witem"><span style="font-size:1.15rem">${w.ico}</span><div class="w"><b>${w.word}</b><span>${w.zh} · 错 ${S.wrong[w.id]} 次</span></div><button class="iconbtn" onclick="speak('${w.word.replace(/'/g,"\\'")}','en-US')">🔊</button><button class="iconbtn" onclick="removeWrong(${w.id})" title="移除">✕</button></div>`).join("");
+}
+function removeWrong(id){delete S.wrong[id];save();renderWrong();renderStats();toast("已移出错题本")}
+
+/* ========== 词汇表 ========== */
+let vocabCat="全部";
+function renderVocabCats(){
+  $("vocabCats").innerHTML=["全部"].concat(CATS).map(c=>`<button class="chip ${vocabCat===c?"active":""}" onclick="vocabCat='${c}';renderVocab()">${c}</button>`).join("");
+}
+function renderVocab(){
+  renderVocabCats();
+  const kw=($("vocabSearch").value||"").trim().toLowerCase();
+  const list=WORDS.filter(w=>(vocabCat==="全部"||w.cat===vocabCat)&&(!kw||w.word.toLowerCase().includes(kw)||w.zh.includes(kw)||(w.tip||"").includes(kw)));
+  $("vocabCnt").textContent=list.length+" 个";
+  if(!list.length){$("vocabList").innerHTML='<div class="empty"><span class="e">🔍</span>没有找到匹配的词汇</div>';return}
+  $("vocabList").innerHTML=list.map(w=>{
+    const l=levelOf(w.id),t=l>=2?["known","已掌握"]:S.wrong[w.id]?["wrong","错题"]:l<0?["wrong","待加强"]:["learn","学习中"];
+    return `<div class="witem"><span style="font-size:1.1rem">${w.ico}</span><div class="w"><b>${w.word} <small style="color:#A6B4C6;font-weight:400">${w.ph||""}</small></b><span>${w.zh} · ${w.tip}</span></div><span class="tag ${t[0]}">${t[1]}</span><button class="iconbtn" onclick="speak('${w.word.replace(/'/g,"\\'")}','en-US')">🔊</button></div>`;
+  }).join("");
+}
+
+/* ========== 配置按钮事件 ========== */
+document.querySelectorAll("#cfgCount button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#cfgCount button").forEach(x=>x.classList.remove("active"));b.classList.add("active");qCount=+b.dataset.v});
+document.querySelectorAll("#cfgDir button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#cfgDir button").forEach(x=>x.classList.remove("active"));b.classList.add("active");qDir=b.dataset.v});
+
+/* ========== 启动 ========== */
+renderHome();renderVocab();
+</script>
+</body>
+</html>
